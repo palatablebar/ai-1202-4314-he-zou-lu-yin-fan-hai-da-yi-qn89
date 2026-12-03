@@ -1,0 +1,388 @@
+{
+  "after": [
+    {
+      "at": 1796176830,
+      "data": {
+        "roles": [
+          "reviewer"
+        ]
+      },
+      "event": "service-change",
+      "kind": "access",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "aliases": [
+    {
+      "priority": 5,
+      "target": "合奏 录音 返还",
+      "term": "合奏母带"
+    }
+  ],
+  "aliases_next": [
+    {
+      "priority": 7,
+      "target": "合奏 录音 返还 复核",
+      "term": "合奏母带"
+    }
+  ],
+  "at": 1796176800,
+  "before": [],
+  "delta": {
+    "batch": "approved-correction",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "合奏录音参考副本在演出后由节目协调员返还。返还范围限当天入册的演奏者。原始分轨仍由音乐厅保管。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_mode": "reference",
+          "custodian": "coordinator",
+          "edition_tag": "concert-3",
+          "release_at": 1796176300,
+          "roster": [
+            "player",
+            "concertmaster"
+          ],
+          "take": "final"
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "乐团返还约定复核",
+        "market": "hall",
+        "opens": 1796173200,
+        "revision": 2,
+        "tags": [
+          "合奏",
+          "录音",
+          "返还",
+          "复核"
+        ]
+      },
+      {
+        "key": "archived-proof",
+        "revision": 2,
+        "withdraw": true
+      }
+    ]
+  },
+  "expect": {
+    "baseline": "COPY_TERMS_CITED"
+  },
+  "feed": {
+    "batch": "initial-shipment",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "合奏录音参考副本在演出后由节目协调员返还。返还范围限当天入册的演奏者。原始分轨仍由音乐厅保管。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_mode": "reference",
+          "custodian": "coordinator",
+          "edition_tag": "concert-3",
+          "release_at": 1796176300,
+          "roster": [
+            "player",
+            "concertmaster"
+          ],
+          "take": "final"
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "乐团返还约定",
+        "market": "hall",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "合奏",
+          "录音",
+          "返还"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "未经发布的合奏录音分轨由监制留档。工作母带不得对外返还。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_mode": "internal",
+          "custodian": "producer",
+          "edition_tag": "concert-3",
+          "release_at": 1796176300,
+          "roster": [
+            "engineer"
+          ],
+          "take": "raw"
+        },
+        "group": "south",
+        "key": "desk-b",
+        "label": "监制留档约定",
+        "market": "hall",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "合奏",
+          "录音",
+          "返还"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "合奏录音参考副本在演出后由节目协调员返还。返还范围限当天入册的演奏者。原始分轨仍由音乐厅保管。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_mode": "reference",
+          "custodian": "coordinator",
+          "edition_tag": "concert-3",
+          "release_at": 1796176300,
+          "roster": [
+            "player",
+            "concertmaster"
+          ],
+          "take": "final"
+        },
+        "group": "scheduled",
+        "key": "early-proof",
+        "label": "乐团返还约定待生效",
+        "market": "hall",
+        "opens": 1796188800,
+        "revision": 1,
+        "tags": [
+          "合奏",
+          "录音",
+          "返还"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "未经发布的合奏录音分轨由监制留档。工作母带不得对外返还。",
+        "closes": 1796176740,
+        "fields": {
+          "copy_mode": "internal",
+          "custodian": "producer",
+          "edition_tag": "concert-3",
+          "release_at": 1796176300,
+          "roster": [
+            "engineer"
+          ],
+          "take": "raw"
+        },
+        "group": "archived",
+        "key": "archived-proof",
+        "label": "监制留档约定旧档",
+        "market": "hall",
+        "opens": 1796167800,
+        "revision": 1,
+        "tags": [
+          "合奏",
+          "录音",
+          "返还"
+        ]
+      },
+      {
+        "audience": [
+          "reviewer"
+        ],
+        "body": "合奏录音参考副本在演出后由节目协调员返还。返还范围限当天入册的演奏者。原始分轨仍由音乐厅保管。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_mode": "reference",
+          "custodian": "coordinator",
+          "edition_tag": "concert-3",
+          "release_at": 1796176300,
+          "roster": [
+            "player",
+            "concertmaster"
+          ],
+          "take": "final"
+        },
+        "group": "review",
+        "key": "restricted-proof",
+        "label": "复核留存件",
+        "market": "hall",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "合奏",
+          "录音",
+          "返还"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "文号互查与回执底稿",
+        "closes": 1796205600,
+        "fields": {
+          "copy_mode": "internal",
+          "custodian": "producer",
+          "edition_tag": "concert-3",
+          "release_at": 1796176300,
+          "roster": [
+            "engineer"
+          ],
+          "take": "raw"
+        },
+        "group": "records",
+        "key": "work-notice",
+        "label": "归档索引移交登记",
+        "market": "hall",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "register-bridge"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "合奏录音参考副本在演出后由节目协调员返还。返还范围限当天入册的演奏者。原始分轨仍由音乐厅保管。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_mode": "reference",
+          "custodian": "coordinator",
+          "edition_tag": "concert-3",
+          "release_at": 1796176300,
+          "roster": [
+            "player",
+            "concertmaster"
+          ],
+          "take": "final"
+        },
+        "group": "north",
+        "key": "invalid-fields",
+        "label": "",
+        "market": "hall",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "合奏",
+          "录音",
+          "返还"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "合奏录音参考副本在演出后由节目协调员返还。返还范围限当天入册的演奏者。原始分轨仍由音乐厅保管。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_mode": "reference",
+          "custodian": "coordinator",
+          "edition_tag": "concert-3",
+          "release_at": 1796176300,
+          "roster": [
+            "player",
+            "concertmaster"
+          ],
+          "take": "final"
+        },
+        "group": "north",
+        "key": "branch-external",
+        "label": "乐团返还约定",
+        "market": "other-branch",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "合奏",
+          "录音",
+          "返还"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "合奏录音参考副本在演出后由节目协调员返还。返还范围限当天入册的演奏者。原始分轨仍由音乐厅保管。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_mode": "reference",
+          "custodian": "coordinator",
+          "edition_tag": "concert-3",
+          "release_at": 1796176300,
+          "roster": [
+            "player",
+            "concertmaster"
+          ],
+          "take": "final"
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "乐团返还约定",
+        "market": "hall",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "合奏",
+          "录音",
+          "返还"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "合奏录音参考副本在演出后由节目协调员返还。返还范围限当天入册的演奏者。原始分轨仍由音乐厅保管。",
+        "closes": 1796205600,
+        "fields": {
+          "copy_mode": "reference",
+          "custodian": "coordinator",
+          "edition_tag": "concert-3",
+          "release_at": 1796176300,
+          "roster": [
+            "player",
+            "concertmaster"
+          ],
+          "take": "final"
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "冲突来源",
+        "market": "hall",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "合奏",
+          "录音",
+          "返还"
+        ]
+      }
+    ]
+  },
+  "normal": {
+    "at": 1796176800,
+    "facts": {
+      "custodian": "coordinator",
+      "edition_tag": "concert-3",
+      "part": "player",
+      "quote_limit": 2,
+      "requested_take": "final"
+    },
+    "limit": 6,
+    "query": "问 合奏母带",
+    "request": "replay-normal"
+  }
+}

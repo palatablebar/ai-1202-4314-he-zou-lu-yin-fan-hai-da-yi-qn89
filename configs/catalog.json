@@ -1,0 +1,26 @@
+{
+  "fields": {
+    "copy_mode": {
+      "kind": "text"
+    },
+    "custodian": {
+      "kind": "text"
+    },
+    "edition_tag": {
+      "kind": "text"
+    },
+    "release_at": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "roster": {
+      "kind": "words"
+    },
+    "take": {
+      "kind": "text"
+    }
+  },
+  "market": "hall",
+  "title": "合奏录音返还答疑"
+}
