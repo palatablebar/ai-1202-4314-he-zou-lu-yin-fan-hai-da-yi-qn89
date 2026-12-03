@@ -1,6 +1,7 @@
 from collections import Counter
 
 from .present import render
+from ..pagination import ThreadLedger, decode_cursor
 from ..primitives import Problem, decode, fingerprint, stable
 
 
@@ -20,8 +21,8 @@ def guard(connection, owner, request, message):
     return old,key
 
 
-def issue(connection, original, owner, stamp, frame, terms, retrieval, policy):
-    receipt = render(frame,terms,retrieval,policy)
+def issue(connection, original, owner, stamp, frame, terms, retrieval, policy, ledger=None):
+    receipt = render(frame,terms,retrieval,policy,ledger)
     response = receipt.summary()
     payload = stable(response)
     if original and payload == stable(original['result']):
@@ -31,6 +32,31 @@ def issue(connection, original, owner, stamp, frame, terms, retrieval, policy):
                        signal_head=excluded.signal_head, question=excluded.question,response=excluded.response''',
                        (owner,frame.request,stamp,receipt.edition,receipt.signal_head,terms.original,payload))
     return response
+
+
+def thread_ledger(connection, owner, frame):
+    """恢复同问续查的整轮台账。
+
+    显式 ``cursor`` 自带台账；否则沿 ``follows`` 读取上一页已持久化的
+    ``pagination`` 块（其中累计了本轮全部已引编号）。上一页缺失时返回
+    None，由查询对话层按 UNKNOWN_PREVIOUS_REQUEST 处理。
+    """
+    if frame.cursor is not None:
+        return decode_cursor(frame.cursor)
+    if frame.follows is None:
+        return None
+    item = stored(connection, owner, frame.follows)
+    if item is None:
+        return None
+    block = item['result'].get('pagination') or {}
+    cited = block.get('cited_keys')
+    if block.get('thread') and isinstance(cited, list):
+        try:
+            page = int(block.get('page', 1))
+        except (TypeError, ValueError):
+            page = 1
+        return ThreadLedger(str(block['thread']), page, tuple(str(key) for key in cited))
+    return ThreadLedger(frame.follows, 1, tuple(row['key'] for row in item['result'].get('rows', ())))
 
 
 def previous(connection, actor, follows):

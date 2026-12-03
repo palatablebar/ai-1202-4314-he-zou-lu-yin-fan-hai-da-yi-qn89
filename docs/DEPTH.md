@@ -13,6 +13,7 @@
 | M5 | 业务裁决 | 把候选裁决为可接受或排除，记录业务依据和必要的数值。 | `src/ensemblecopy/ensemble_scope/service.py`、`src/ensemblecopy/ensemble_scope/scope_rules.py` | `tests/test_policy.py` |
 | M6 | 线上事件 | 把停用、授权、观测和预约事件绑定在对象修订与生效时刻上。 | `src/ensemblecopy/permission_events/service.py`、`src/ensemblecopy/permission_events/fold.py` | `tests/test_events.py` |
 | M7 | 响应记录 | 记载查询序号与裁决，产生可对账的结果及操作证据。 | `src/ensemblecopy/copy_advice/service.py`、`src/ensemblecopy/copy_advice/present.py` | `tests/test_receipt.py` |
+| M8 | 整轮翻页 | 同问续查台账：累计已引编号与页码、游标编解码、轮次候选的契约预筛，保证中途发布可达且整轮无重无漏。 | `src/ensemblecopy/pagination.py`、`src/ensemblecopy/desk.py` | `tests/test_pagination_round.py` |
 
 ## 运行约束与回归验证
 
@@ -28,5 +29,6 @@
 | TRAP-50 | 两条召回路径分数级差过大 | 采用秩融合，缩放后排序一致 | `src/ensemblecopy/agreement_passages/postings.py` | `tests/test_recall.py::TestRecall::test_rank_fusion_is_invariant_under_channel_scaling` |
 | TRAP-53 | 同批次其余请求有不同长度 | 按请求独立构造和裁决候选 | `src/ensemblecopy/copy_advice/service.py` | `tests/test_receipt.py::TestReceipt::test_mixed_batch_matches_single_request` |
 | TRAP-54 | 词典更新时旧检索条目被复用 | 联动更新各阶段版本与输入指纹 | `src/ensemblecopy/release_agreements/service.py` | `tests/test_receipt.py::TestReceipt::test_revision_invalidates_every_stage_and_returns_from_new_process` |
+| ROUND-1 | 同问续查整轮翻页出现重号、漏场或失效候选仍参与排位 | 台账累计已引编号并在选页时剔除；每页重读当前版目录/词典/授权；撤回、收权、内部留档候选在构建倒排与似然比排位前过滤 | `src/ensemblecopy/pagination.py`、`src/ensemblecopy/desk.py`、`src/ensemblecopy/copy_advice/present.py` | `tests/test_pagination_round.py::TestPaginationRound` |
 
 变动的完整示例在 `sample_data/session-papers.json`。依次执行登记、发布、正常查询、线上事件、退化查询、增量发布及回滚，由 `demo` 在独立台账重放。

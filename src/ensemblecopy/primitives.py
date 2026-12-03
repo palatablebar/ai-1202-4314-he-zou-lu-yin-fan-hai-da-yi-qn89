@@ -143,10 +143,19 @@ class RequestFrame:
     size: int
     facts: dict
     follows: str | None
+    cursor: str | None = None
 
     @classmethod
     def read(cls, message, actor):
         prior = message.get('follows')
+        cursor_raw = message.get('cursor')
+        if cursor_raw is None:
+            for alias in ('page_cursor', 'page_token', 'next_page_token', 'cursor_token',
+                          'after', 'next_cursor'):
+                cursor_raw = message.get(alias)
+                if cursor_raw is not None:
+                    break
+        cursor = text(cursor_raw, 'cursor', 4096) if cursor_raw is not None else None
         facts = record(message.get('facts', {}), 'facts')
         if len(facts) > 32:
             raise Problem('TOO_MANY_FACTS')
@@ -158,4 +167,5 @@ class RequestFrame:
             integer(message.get('limit', 5), 'limit', 1, 20),
             facts,
             key(prior, 'follows') if prior is not None else None,
+            cursor,
         )

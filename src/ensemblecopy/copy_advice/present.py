@@ -1,5 +1,7 @@
 from collections import Counter
 
+from ..pagination import build_block
+
 
 def delivery_view(selected, position):
     ref = selected.hit.row
@@ -9,10 +11,15 @@ def delivery_view(selected, position):
     return contract | ranking | provenance
 
 
-def compile_result(frame, query, retrieved, decided):
+def compile_result(frame, query, retrieved, decided, ledger=None):
     offered = len(decided.allowed)
-    kept = min(offered,frame.size)
-    slices = [(choice,index) for index,choice in enumerate(decided.allowed,1) if index<=kept]
+    prior_cited = ledger.cited if ledger is not None else ()
+    # 同问续查：已经出具过引文的约定编号不再进入本页；不使用偏移量，
+    # 因此排位随新公开事件变化也不会跳过尚未翻到的旧约定。
+    pageable = [choice for choice in decided.allowed
+                if choice.hit.row['key'] not in prior_cited]
+    kept = min(len(pageable),frame.size)
+    slices = [(choice,index) for index,choice in enumerate(pageable,1) if index<=kept]
     output = [delivery_view(choice,rating) for choice,rating in slices]
     withheld = Counter()
     for violation in decided.withheld:
@@ -28,7 +35,10 @@ def compile_result(frame, query, retrieved, decided):
     coverage = sum(indicators.values())/len(indicators) if indicators else 0
     metrics = dict(rendered=kept,eligible=offered,withheld=len(decided.withheld),
                    considered=assessed,indexed=retrieved.pool_size,query_coverage=coverage)
-    return output,withheld,metrics
+    delivered = tuple(document['key'] for document in output)
+    remaining = len(pageable)-kept
+    page_meta = {'delivered':delivered,'remaining':remaining,'has_more':remaining>0}
+    return output,withheld,metrics,page_meta
 
 
 from collections import Counter
@@ -38,17 +48,24 @@ from .contracts import Receipt
 from ..primitives import Problem
 
 
-def render(frame, terms, retrieval, policy):
+def render(frame, terms, retrieval, policy, ledger=None):
     if terms.edition != policy.edition or retrieval.edition != terms.edition:
         raise Problem('RECEIPT_VERSION_MISMATCH', status=409)
-    entries, reasons, metrics = compile_result(frame, terms, retrieval, policy)
+    entries, reasons, metrics, page_meta = compile_result(frame, terms, retrieval, policy, ledger)
+    pagination, _next_ledger = build_block(
+        frame, ledger, page_meta['delivered'], page_meta['remaining'], page_meta['has_more'])
     receipt = {'status':'matched' if entries else 'insufficient_evidence', 'operation':'ask-recording',
                'rows':entries, 'metrics':metrics, 'filters':dict(sorted(reasons.items())),
                'query':{'effective':terms.changed,'follows_context':terms.carried,
                         'changes':[asdict(span) for span in terms.rewrites]},
+               'pagination':pagination,
                'business_checks':policy.review,'retrieval_paths':retrieval.route_counts, 'versions':{'terms':terms.edition,'index':retrieval.edition,
                    'policy':policy.edition,'receipt':policy.edition},
                'business_result':operational_view(entries,reasons,terms), 'copy_authorization': copy_authorization(entries,metrics)}
+    # 分页标量同时在响应顶层给出，便于调用方按常见游标协议续查。
+    receipt.update({'page':pagination['page'], 'page_size':pagination['page_size'],
+                   'has_more':pagination['has_more'], 'cursor':pagination['next_cursor'],
+                   'page_token':pagination['page_token'], 'next_cursor':pagination['next_cursor']})
     return Receipt(policy.edition, terms.stamp, policy.signal_head, frame.request, receipt)
 
 

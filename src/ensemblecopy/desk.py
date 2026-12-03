@@ -3,8 +3,10 @@ from .release_agreements import service as versions
 from .request_dialogue import service as language
 from .agreement_passages import service as finder
 from .ensemble_scope import service as review
+from .ensemble_scope.contracts import RequestDialogue
 from .permission_events import service as signals
 from .copy_advice import service as results
+from . import pagination
 from .domain import MARKET, FIELD_RULES
 from .primitives import Principal, Problem, RequestFrame, integer, key, moment, record, vector
 from .store import Store
@@ -26,9 +28,20 @@ class QuerySession:
         earlier, token = results.guard(self.conn,self.owner,request.request,raw)
         snapshot = signals.snapshot(self.conn,self.release,request.at)
         parsed = language.prepare(request,self.release,transcript)
-        candidates = finder.retrieve(parsed,self.release,request,snapshot)
+        ledger = results.thread_ledger(self.conn,self.owner,request)
+        if ledger is not None:
+            # 整轮翻页：失效/已引候选在似然比召回与排位之前剔除，
+            # 其余候选按当前目录、词典与授权重新检索。
+            requirements = RequestDialogue.read(request.facts)
+            round_rows = pagination.round_rows(
+                self.release, request, snapshot, ledger, requirements)
+            candidates = finder.retrieve_rows(
+                parsed, self.release, request, snapshot, round_rows,
+                budget=max(16, request.size*4, len(round_rows)))
+        else:
+            candidates = finder.retrieve(parsed,self.release,request,snapshot)
         output = review.decide(candidates,snapshot,request,parsed)
-        return results.issue(self.conn,earlier,self.owner,token,request,parsed,candidates,output)
+        return results.issue(self.conn,earlier,self.owner,token,request,parsed,candidates,output,ledger)
 
 
 class Desk:

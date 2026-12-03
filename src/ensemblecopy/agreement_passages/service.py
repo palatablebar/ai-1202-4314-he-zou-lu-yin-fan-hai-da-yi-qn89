@@ -25,11 +25,20 @@ def collect_hits(rows, dictionary, latest, budget):
     return compact,{side:len(available) for side,available in lane_data.items()}
 
 
+def retrieve_rows(intent, edition, frame, live, rows, budget=None):
+    versions = {intent.edition, edition.number, live.edition}
+    if len(versions)!=1 or intent.stamp!=edition.stamp:
+        raise Problem('RETRIEVAL_VERSION_CHANGED',status=409)
+    if budget is None:
+        budget = max(16,frame.size*4)
+    found,sizes = collect_hits(rows,intent,edition,budget)
+    return Retrieval(edition.number,edition.stamp,found,len(rows),sizes)
+
+
 def retrieve(intent, edition, frame, live):
     versions = {intent.edition,edition.number,live.edition}
     if len(versions)!=1 or intent.stamp!=edition.stamp:
         raise Problem('RETRIEVAL_VERSION_CHANGED',status=409)
     rows = [edition.rows[name] for name in sorted(edition.rows)
             if visible_listing(edition.rows[name],frame.actor,frame.at,live.states.get(name))]
-    found,sizes = collect_hits(rows,intent,edition,max(16,frame.size*4))
-    return Retrieval(edition.number,edition.stamp,found,len(rows),sizes)
+    return retrieve_rows(intent,edition,frame,live,rows)
